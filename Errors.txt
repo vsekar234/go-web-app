@@ -1,0 +1,22 @@
+While installation go namespace is incorrect. Golang-go.
+
+During the docker image build:
+ERROR [internal] load metadata for docker.io/library/golang:latest-alpine                                        2.8s
+ => CANCELED [internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+
+golang:latest-alpine --> golang:alpine
+
+Static contents will not be inside the binary ( artifacts) it has to be copied again in the distroless.
+
+Docker image should be greater version than the dependencies or equal.
+dockerfile casing should be upper or lower.
+curl -i http://localhost:9091/courses
+curl: (56) Recv failure: Connection reset by peer
+
+
+Points to think of 
+Base image for build with security?
+Distroless image with security? 
+
+CI/CD 
+.github/Workflows is case sensitive 
