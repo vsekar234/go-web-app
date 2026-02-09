@@ -1,0 +1,23 @@
+name: go-app CI/CD
+on:
+  push:
+    branches:
+      - main
+
+jobs: 
+  unit-tests:
+    runs-on: ubuntu-latest
+
+    steps: 
+      - name: checkout the code
+        uses: actions/checkout@v4
+
+      - name: setup go-app
+        uses: actions/setup-go@v4  
+
+      - name: install dependencies
+        run: go mod download
+
+      - name: run test cases    
+        run: go test ./... -count=1 -timeout=5m
+   
